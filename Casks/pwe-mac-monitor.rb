@@ -1,12 +1,16 @@
 cask "pwe-mac-monitor" do
-  version "1.8.1"
-  sha256 "ba51aa21d6a59ba024e01e8ed89c734d18227c75ab672d3aa1e7ee63bc0fb553"
+  version "1.9.0"
+  sha256 "3eef404590ae557a86999ed91e52336a7276027dd9e1e8cefab36f9ff6022551"
 
   url "https://github.com/kenshinice-ai/pwemacmonitor/releases/download/v#{version}/PWE-MAC-MONITOR-#{version}.dmg"
   name "PWE Monitor"
   desc "Menu-bar hardware monitor for Apple Silicon Macs"
   homepage "https://github.com/kenshinice-ai/pwemacmonitor"
 
+  # From 1.9 the app updates itself with Sparkle once its "Update Automatically" is on. Without
+  # this, `brew upgrade` and the app would each replace the other's copy and Homebrew's record of
+  # the version would be wrong. With it, `brew upgrade` leaves the app alone unless --greedy.
+  auto_updates true
   depends_on macos: :sonoma
   depends_on arch: :arm64
 
