@@ -1,12 +1,15 @@
 cask "pwe-ai-bar" do
-  version "1.6.9"
-  sha256 "ab3bbe77b0575f6077220a4b36ae45976b966b7e0e873fa32039f67cee009c59"
+  version "1.7.0"
+  sha256 "ad44e92dc3d7541b3e0ac5ef324c0fc9a41dd4eb7bfc013299d49ebc4d6b3a8b"
 
   url "https://github.com/kenshinice-ai/pwe-ai-bar/releases/download/v#{version}/PWE-AI-Bar-#{version}.dmg"
   name "PWE AI Bar"
   desc "Menu-bar quota meter and sentinel for AI coding tools"
   homepage "https://github.com/kenshinice-ai/pwe-ai-bar"
 
+  # From 1.7.0 the app updates itself with Sparkle. Without this, `brew upgrade` and the app's
+  # own update overwrite each other and brew's record of the version goes stale.
+  auto_updates true
   depends_on macos: :ventura
   depends_on arch: :arm64
 
