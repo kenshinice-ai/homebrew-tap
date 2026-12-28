@@ -1,0 +1,27 @@
+name: Check casks
+
+# The release scripts push straight to main, so this reports a bad cask after the fact. The daily run
+# also finds an app release whose cask never arrived.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ruby syntax
+        run: for cask in Casks/*.rb; do ruby -c "$cask"; done
+      - name: Versions and checksums match the GitHub releases
+        run: python3 scripts/check-casks.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

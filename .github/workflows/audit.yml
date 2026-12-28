@@ -1,0 +1,25 @@
+name: Homebrew audit
+
+# Needs a Mac, and hosted Macs run short: on 2026-12-17 and 2026-12-22 two runs in other PWE
+# repositories got none within 15 minutes and were reported as failed. So this stays out of every push.
+on:
+  pull_request:
+    paths: ["Casks/**"]
+  schedule:
+    - cron: "40 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      # Checks this repository out as the tap and trusts it.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          token: ${{ github.token }}
+      - run: brew style kenshinice-ai/tap
+      - run: brew audit --cask --online --tap kenshinice-ai/tap
