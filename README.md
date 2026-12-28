@@ -8,6 +8,7 @@ Mac apps from [Paradise Production · 天域文创](https://github.com/kenshinic
 |---|---|---|
 | [PWE Monitor](https://github.com/kenshinice-ai/pwemacmonitor) | Hardware monitor in the menu bar | macOS 14 or later, Apple Silicon |
 | [PWE AI Bar](https://github.com/kenshinice-ai/pwe-ai-bar) | Quota meter for AI coding tools, in the menu bar | macOS 13 or later, Apple Silicon |
+| [PWE Lumen Bar](https://github.com/kenshinice-ai/pwe-lumen-bar) | Display controls in the menu bar: brightness, resolution, rotation, turning a display off | macOS 26 or later, Apple Silicon |
 | [PWE Screen Encore](https://pwestudio.site/screenencore/) | Use a 2014–2020 27-inch 5K iMac as an external display | macOS 14 or later; macOS 11 or later on the iMac; a Thunderbolt cable between them |
 
 ## Install
@@ -15,6 +16,7 @@ Mac apps from [Paradise Production · 天域文创](https://github.com/kenshinic
 ```bash
 brew install --cask kenshinice-ai/tap/pwe-mac-monitor
 brew install --cask kenshinice-ai/tap/pwe-ai-bar
+brew install --cask kenshinice-ai/tap/pwe-lumen-bar
 brew install --cask kenshinice-ai/tap/pwe-screen-encore
 ```
 
@@ -27,7 +29,7 @@ and nothing else here.
 brew update && brew upgrade
 ```
 
-PWE Monitor and PWE AI Bar can also update themselves. Homebrew leaves a copy alone when it is already
+PWE Monitor, PWE AI Bar and PWE Lumen Bar can also update themselves. Homebrew leaves a copy alone when it is already
 up to date.
 
 ## Uninstall
@@ -38,8 +40,12 @@ brew uninstall --cask pwe-mac-monitor
 
 Add `--zap` to remove the app's settings and caches too.
 
-If you turned on session events in PWE AI Bar, first open its **Settings**, find **Session events** and
-choose **Remove**. Homebrew does not edit your Claude Code settings.
+Two apps need a step first:
+
+- **PWE AI Bar:** if you turned on session events, open **Settings**, find **Session events** and choose
+  **Remove**. Homebrew does not edit your Claude Code settings.
+- **PWE Lumen Bar:** turn every display back on. If you forced HiDPI on a display, choose **Remove the HiDPI
+  override…** for it. Homebrew does not touch those files.
 
 ## Help
 
@@ -49,5 +55,6 @@ Open an issue in the app's own repository, linked in the table.
 
 - `pwe-mac-monitor.rb` and `pwe-ai-bar.rb` are copied here by each app's release script. Change the copy in
   the app's repository too, or the next release overwrites your edit.
-- `pwe-screen-encore.rb` lives only here.
+- `pwe-lumen-bar.rb` and `pwe-screen-encore.rb` live only here. After a release, change `version` and
+  `sha256` by hand.
 - `scripts/check-casks.py` compares every cask with its GitHub release. It runs on each push and once a day.
