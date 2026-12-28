@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'WenQuanYi Zen Hei', 'Segoe UI', sans-serif" role="img" aria-label="用户路径：现在和改完之后">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <style>
+      .h{font-size:20px;font-weight:700;fill:#0f1f3d}.s{font-size:13px;fill:#475569}
+      .st{font-size:15px;font-weight:700;fill:#fff}.r{font-size:14px;font-weight:700}
+      .d{font-size:13px;fill:#1e293b}.k{font-size:12px;fill:#475569}
+      .e{stroke:#475569;stroke-width:1.5;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="560" fill="#fff"/>
+  <text x="32" y="42" class="h">一个用户从找到到卸载</text>
+  <text x="32" y="64" class="s">上排是 2026-12-29 的现状，下排是改完之后。底部的编号对应 plan.md。</text>
+
+  <g>
+    <rect x="96" y="88" width="188" height="40" rx="8" fill="#1e3a6e"/><text x="190" y="113" text-anchor="middle" class="st">找</text>
+    <rect x="308" y="88" width="188" height="40" rx="8" fill="#1e3a6e"/><text x="402" y="113" text-anchor="middle" class="st">装</text>
+    <rect x="520" y="88" width="188" height="40" rx="8" fill="#1e3a6e"/><text x="614" y="113" text-anchor="middle" class="st">升级</text>
+    <rect x="732" y="88" width="188" height="40" rx="8" fill="#1e3a6e"/><text x="826" y="113" text-anchor="middle" class="st">卸载</text>
+    <path d="M284 108H306M496 108H518M708 108H730" class="e" marker-mid="url(#a)" marker-end="url(#a)"/>
+  </g>
+
+  <text x="32" y="236" class="r" fill="#92400e">现在</text>
+  <g fill="#fffbeb" stroke="#b45309" stroke-width="1.5">
+    <rect x="96" y="148" width="188" height="168" rx="8"/><rect x="308" y="148" width="188" height="168" rx="8"/>
+    <rect x="520" y="148" width="188" height="168" rx="8"/><rect x="732" y="148" width="188" height="168" rx="8"/>
+  </g>
+  <g class="d">
+    <text x="110" y="176">README 只列两个 app，</text><text x="110" y="197">漏了 Screen Encore。</text>
+    <text x="110" y="226">没写系统要求。</text><text x="110" y="255">Lumen Bar 不在这里，</text><text x="110" y="276">也没说去哪找。</text>
+    <text x="322" y="176">第一步教人 brew tap。</text><text x="322" y="205">再用短名字安装，</text><text x="322" y="226">Homebrew 6 会拒绝，</text><text x="322" y="247">因为这个来源还没被信任。</text>
+    <text x="534" y="176">这里没写怎么升级。</text><text x="534" y="205">Monitor 的说明叫人加</text><text x="534" y="226">--greedy，已经不需要。</text>
+    <text x="746" y="176">AI Bar 用 --zap 卸载，</text><text x="746" y="197">会删掉钩子脚本，</text><text x="746" y="218">但 Claude Code 里的</text><text x="746" y="239">三条钩子还在，</text><text x="746" y="260">之后每次都找不到脚本。</text>
+  </g>
+
+  <text x="32" y="424" class="r" fill="#166534">改完</text>
+  <g fill="#f0fdf4" stroke="#15803d" stroke-width="1.5">
+    <rect x="96" y="336" width="188" height="150" rx="8"/><rect x="308" y="336" width="188" height="150" rx="8"/>
+    <rect x="520" y="336" width="188" height="150" rx="8"/><rect x="732" y="336" width="188" height="150" rx="8"/>
+  </g>
+  <g class="d">
+    <text x="110" y="364">一张表列全：做什么、</text><text x="110" y="385">要什么系统、怎么装。</text><text x="110" y="414">中英文各一份。</text>
+    <text x="322" y="364">一条命令，用全名。</text><text x="322" y="393">只信任这一个 app。</text>
+    <text x="534" y="364">brew upgrade 就够。</text><text x="534" y="393">Monitor 和 AI Bar</text><text x="534" y="414">也可以自己更新。</text>
+    <text x="746" y="364">--zap 留下钩子脚本，</text><text x="746" y="385">不再报错。</text><text x="746" y="414">安装时先提醒：卸载前</text><text x="746" y="435">在设置里移除钩子。</text>
+  </g>
+  <g class="k" text-anchor="middle">
+    <text x="190" y="512">第 3、5 条</text><text x="402" y="512">第 3 条</text><text x="614" y="512">第 2 条</text><text x="826" y="512">第 1、7 条</text>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'WenQuanYi Zen Hei', 'Segoe UI', sans-serif" role="img" aria-label="发布链路：现状和建议">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+    <style>
+      .h{font-size:20px;font-weight:700;fill:#0f1f3d}.s{font-size:13px;fill:#475569}
+      .t{font-size:14px;font-weight:600;fill:#0f1f3d}.d{font-size:12px;fill:#475569}
+      .l{font-size:12px;font-weight:600;fill:#64748b}.w{font-size:12px;fill:#92400e}
+      .b{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.5}.m{fill:#e8eef8;stroke:#1e3a6e;stroke-width:1.5}
+      .p{fill:#fffbeb;stroke:#b45309;stroke-width:1.5;stroke-dasharray:6 4}
+      .e{stroke:#475569;stroke-width:1.5;fill:none}.ne{stroke:#b45309;stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#fff"/>
+  <text x="32" y="42" class="h">清单怎么到用户手上</text>
+  <text x="32" y="64" class="s">实线是 2026-12-29 的现状。橙色虚线是分支上要加的，main 上还没有。</text>
+
+  <text x="32" y="104" class="l">各 app 的仓库</text>
+  <text x="396" y="104" class="l">homebrew-tap</text>
+  <text x="736" y="104" class="l">用户</text>
+
+  <rect x="32" y="118" width="216" height="62" rx="8" class="b"/>
+  <text x="48" y="144" class="t">PWE Monitor 1.9.1</text><text x="48" y="165" class="d">发版脚本复制整份清单</text>
+  <rect x="32" y="198" width="216" height="62" rx="8" class="b"/>
+  <text x="48" y="224" class="t">PWE AI Bar 1.7.1</text><text x="48" y="245" class="d">发版脚本复制整份清单</text>
+  <rect x="32" y="278" width="216" height="62" rx="8" class="b"/>
+  <text x="48" y="304" class="t">PWE Screen Encore 1.1.1</text><text x="48" y="325" class="d">清单单独提交</text>
+  <rect x="32" y="358" width="216" height="62" rx="8" class="p"/>
+  <text x="48" y="384" class="t">PWE Lumen Bar 1.2.2</text><text x="48" y="405" class="w">清单在分支上，还没有合并</text>
+
+  <rect x="396" y="118" width="208" height="222" rx="8" class="m"/>
+  <text x="412" y="146" class="t">main 分支</text>
+  <text x="412" y="172" class="d">pwe-mac-monitor.rb</text>
+  <text x="412" y="194" class="d">pwe-ai-bar.rb</text>
+  <text x="412" y="216" class="d">pwe-screen-encore.rb</text>
+  <line x1="412" y1="234" x2="588" y2="234" stroke="#94a3b8"/>
+  <text x="412" y="258" class="d">直接推送，没有检查</text>
+  <text x="412" y="284" class="d">在这里改前两份，</text>
+  <text x="412" y="304" class="d">下次发版会被盖掉</text>
+
+  <rect x="736" y="118" width="192" height="62" rx="8" class="b"/>
+  <text x="752" y="144" class="t">brew install</text><text x="752" y="165" class="d">用全名，只信任这一个</text>
+  <rect x="736" y="198" width="192" height="62" rx="8" class="b"/>
+  <text x="752" y="224" class="t">brew upgrade</text><text x="752" y="245" class="d">app 旧了就升级</text>
+  <rect x="736" y="278" width="192" height="62" rx="8" class="b"/>
+  <text x="752" y="304" class="t">brew uninstall</text><text x="752" y="325" class="d">加 --zap 清掉设置</text>
+
+  <path d="M248 149H394" class="e" marker-end="url(#a)"/>
+  <path d="M248 229H394" class="e" marker-end="url(#a)"/>
+  <path d="M248 309H394" class="e" marker-end="url(#a)"/>
+  <path d="M248 389H440V342" class="ne" marker-end="url(#n)"/>
+  <path d="M604 149H734" class="e" marker-end="url(#a)"/>
+  <path d="M604 229H734" class="e" marker-end="url(#a)"/>
+  <path d="M604 309H734" class="e" marker-end="url(#a)"/>
+
+  <rect x="32" y="456" width="432" height="108" rx="8" class="p"/>
+  <text x="48" y="482" class="t">加：每次推送和每天一次（Linux）</text>
+  <text x="48" y="506" class="d">清单的版本和校验和，跟 GitHub 发布记录对一遍。</text>
+  <text x="48" y="526" class="d">抓得到：写错校验和、发了新版而清单没跟上。</text>
+  <text x="48" y="548" class="w">不一致就失败，GitHub 发邮件。</text>
+  <rect x="496" y="456" width="432" height="108" rx="8" class="p"/>
+  <text x="512" y="482" class="t">加：每周一次和收到清单 PR 时（Mac）</text>
+  <text x="512" y="506" class="d">brew style，brew audit --cask --online。</text>
+  <text x="512" y="526" class="d">抓得到：签名、最低系统版本、下载地址的问题。</text>
+  <text x="512" y="548" class="w">不放在每次推送上：Mac 机器有时排不到。</text>
+  <path d="M480 456V342" class="ne" marker-end="url(#n)"/>
+  <path d="M464 510H480V456M496 510H480" class="ne"/>
+</svg>
