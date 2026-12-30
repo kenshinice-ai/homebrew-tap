@@ -1,18 +1,18 @@
 cask "pwe-mac-monitor" do
-  version "1.9.1"
-  sha256 "34b1c5d81eb207f2e2fe68e6c4a0a31147030b886f998559bfbc5d51dd01adac"
+  version "1.9.2"
+  sha256 "eb042aaea1e037625c88652fc6e78d0e6b9ee209de318c72ad96483bd27d1b59"
 
   url "https://github.com/kenshinice-ai/pwemacmonitor/releases/download/v#{version}/PWE-MAC-MONITOR-#{version}.dmg"
   name "PWE Monitor"
   desc "Menu-bar hardware monitor for Apple Silicon Macs"
   homepage "https://github.com/kenshinice-ai/pwemacmonitor"
 
-  # From 1.9 the app updates itself with Sparkle once its "Update Automatically" is on. Without
-  # this, `brew upgrade` and the app would each replace the other's copy and Homebrew's record of
-  # the version would be wrong. With it, `brew upgrade` leaves the app alone unless --greedy.
+  # From 1.9 the app updates itself with Sparkle once its "Update Automatically" is on. With this,
+  # `brew upgrade` compares the app's own version and replaces only a copy older than this cask
+  # (Homebrew 6.0.0).
   auto_updates true
-  depends_on macos: :sonoma
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   # Renamed in 1.4.0. An upgrade from an older cask removes the old bundle, because Homebrew
   # uninstalls using the definition saved at install time — which still names the old app.
