@@ -1,17 +1,17 @@
 cask "pwe-ai-bar" do
-  version "1.7.1"
-  sha256 "a99e90ff75691f31a0f20e30b04d35a7d2b3b1f855519bc559c2fb9ea357ae2b"
+  version "1.7.2"
+  sha256 "09776d3df5605deacfa50c490ff48ed3d97efac32013a9f1b311c4ce9e92695a"
 
   url "https://github.com/kenshinice-ai/pwe-ai-bar/releases/download/v#{version}/PWE-AI-Bar-#{version}.dmg"
   name "PWE AI Bar"
   desc "Menu-bar quota meter and sentinel for AI coding tools"
   homepage "https://github.com/kenshinice-ai/pwe-ai-bar"
 
-  # From 1.7.0 the app updates itself with Sparkle. Without this, `brew upgrade` and the app's
-  # own update overwrite each other and brew's record of the version goes stale.
+  # From 1.7.0 the app updates itself with Sparkle. With this, `brew upgrade` compares the app's
+  # own version and replaces only a copy older than this cask (Homebrew 6.0.0).
   auto_updates true
-  depends_on macos: :ventura
   depends_on arch: :arm64
+  depends_on macos: :ventura
 
   app "PWE AI Bar.app"
 
@@ -22,12 +22,24 @@ cask "pwe-ai-bar" do
 
   # Deliberately not listed: the three hooks the app can add to ~/.claude/settings.json. That
   # file is the customer's own Claude Code configuration and it is merged into, not owned —
-  # zapping it would take their settings with it. Settings ▸ 会话事件 removes the hooks.
+  # zapping it would take their settings with it. Settings ▸ Sources ▸ Session events removes the
+  # hooks, and so does `PWEAIBar --remove-hooks` (from 1.7.2).
+  #
+  # So the hook script, ~/.cache/pwe-ai-bar/pwe-ai-bar-hook.sh, stays too. Hooks left behind still
+  # call it, and without the file every one of those calls fails.
   zap trash: [
-    "~/.cache/pwe-ai-bar",
+    "~/.cache/pwe-ai-bar/event-state.json",
+    "~/.cache/pwe-ai-bar/events",
+    "~/.cache/pwe-ai-bar/events.jsonl",
     "~/Library/Application Support/PWE AI Bar",
+    "~/Library/Caches/com.paradiseproduction.pweaibar",
     "~/Library/Caches/PWE AI Bar",
     "~/Library/HTTPStorages/com.paradiseproduction.pweaibar",
     "~/Library/Preferences/com.paradiseproduction.pweaibar.plist",
   ]
+
+  caveats <<~EOS
+    If you turn on session events, remove them before you uninstall:
+    PWE AI Bar > Settings > Sources > Session events > Remove
+  EOS
 end
